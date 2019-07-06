@@ -130,4 +130,127 @@ from {
 }
 ```
 
-TODO copying still in progress, see the original page [here](http://xsemantics.sourceforge.net/xsemantics-documentation/Expressions-example.html#Expressions)
+The rules for multiplication, division and minus are similar. They state that the result type is an `IntType`, provided that the subexpressions have themselves an an `IntType`. They do this in two different (equivalent) ways.
+
+The first one states that the result is an `IntType` which is the result of the typing of the left and right subexpressions. Remember that for this judgment, the second parameter is an output parameter. Basically, the second rule does the same, in a more explicit way, and it does not bind the output result (which is created on the fly) to the result of typing of the subexpressions (which, however, are still required to have integer type, since we pass to the rule invocation an `IntType` as output argument).
+
+```
+rule Plus
+    G |- Plus plus : Type type
+from {
+    G |- plus.left : var Type leftType
+    G |- plus.right : var Type rightType
+    
+    {
+        (leftType instanceof StringType || rightType instanceof StringType)
+        type = ExpressionsFactory::eINSTANCE.createStringType
+    }
+    or
+    {
+        (leftType instanceof IntType && rightType instanceof IntType)
+        type = leftType // i.e., IntType
+    }
+}
+``` 
+
+Remember that for the `+` operator we are willing to deal both with strings (string concatenation) and with integers (standard arithmetic sum). If one of the two subexpressions has StringType, then we consider the whole plus expression as a string concatenation and we give it type string. As expected, if one of the subexpressions has boolean type, the expression will fail this rule.
+
+Note that we use the `or` operator. See this [section about premises <<TODO>>](https://github.com/eclipse/xsemantics) in the reference for its semantics.
+
+```
+rule Comparison
+    G |- Comparison comparison : ExpressionsFactory::eINSTANCE.createBooleanType
+from {
+    empty |- comparison.left : var Type leftType
+    empty |- comparison.right : var Type rightType
+    
+    // cannot compare booleans
+    (leftType instanceof IntType && rightType instanceof IntType) ||
+    (leftType instanceof StringType && rightType instanceof StringType)
+}
+
+rule Equals
+    G |- Equals comparison : ExpressionsFactory::eINSTANCE.createBooleanType
+from {
+    G |- comparison.left : var Type leftType
+    G |- comparison.right : var Type rightType
+    
+    // can compare only if they have the same type
+    (leftType.eClass == rightType.eClass)
+}
+```
+
+The code for `Comparison` and `Equals` are similar, in that they both return a boolean type as a result. But while equality can be checked with any type of expressions (provided the subexpressions have the same type), the comparison does not consider boolean subexpressions.
+
+```
+rule BooleanNegation
+    G |- BooleanNegation negation : BooleanType boolType
+from {
+    G |- negation.expression : boolType
+}
+
+rule AndOr
+    G |- AndOrExpression andOr : BooleanType boolType
+from {
+    G |- andOr.left : boolType
+    G |- andOr.right : boolType
+}
+
+rule ArithmeticSigned
+    G |- ArithmeticSigned signed : ExpressionsFactory::eINSTANCE.createIntType
+from {
+    G |- signed.expression : var IntType intType
+}
+```
+
+The rules for boolean negation, logical `&&` and `||` and the unary arithmetic signed operations should be clear from the previous examples.
+
+## Type Inference for Variables
+
+We need one more rule for typing expressions, in particular the one for `VariableReference`, whose type is the type of the referred variable. But what is the type of a variable? The idea is that we infer the type of a variable from the type of its expression.
+
+Since `Variable` is not an `Expression` in our grammar, we need to introduce another judgment in our type system.
+
+Side Note: an alternative would have been to introduce in the grammar a rule introducing a common superclass for both `Variable` and `Expression`, e.g., `Typable`, and write the type judgment with the first parameter of type `Typable`.
+
+```
+judgments {
+    ... // as above...
+    vartype ||- Variable variable : output Type
+        error "cannot type " + stringRep(variable)
+        source variable
+        feature ExpressionsPackage::eINSTANCE.variable_Expression
+}
+```
+
+ Note that the new judgment has a different symbol w.r.t. the `type` judgment. Moreover, when specifying the error for such judgments we specify that the `EObject` for the error marker is the variable, but the feature for the error marker is the variable's expression. This will generate a better error marker. 
+
+```
+rule VariableReference
+    G |- VariableReference varRef : Type type
+from {
+    G ||- varRef.ref : type
+}
+
+rule Variable
+    G ||- Variable variable : Type type
+from {
+    variable.expression != null
+    G |- variable.expression : type
+}
+```
+
+ Now, the type rule for `VariableReference` relies on the judgment `vartype`, which states that the type of a variable is the type of its expression.
+
+**IMPORTANT**: expressions can refer to other variables, and in case of mutual dependencies like:
+
+```
+i = j + 10
+j = i *5
+```
+
+the typing would enter an infinite loop! For this reason, for this example language we limited the scope of variables: expressions can refer only to variables defined before the current expression. 
+
+# Expressions Validation
+
+TODO Copying is still in progress, http://xsemantics.sourceforge.net/xsemantics-documentation/Expressions-example.html#Expressions

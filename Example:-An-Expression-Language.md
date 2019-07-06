@@ -251,6 +251,160 @@ j = i *5
 
 the typing would enter an infinite loop! For this reason, for this example language we limited the scope of variables: expressions can refer only to variables defined before the current expression. 
 
-# Expressions Validation
+## Expressions Validation
+
+Now that we have our type system for expressions we can write validation rules (see [the section CheckRules<<TODO>>](https://github.com/eclipse/xsemantics) in the reference): 
+
+```
+checkrule CheckVariable for
+    Variable variable
+from {
+    empty ||- variable : var Type type
+}
+```
+
+This simply checks that we can give a Variable a type (in an empty environment).
+
+Please refer to [GeneratedValidator <<TODO>>](https://github.com/eclipse/xsemantics), in particular [validatorExtends<<TODO>>]((https://github.com/eclipse/xsemantics)), to see how to use the generated Java validator, which we also followed in the implementation of this Expressions example.
+
+# Interpreter for Expressions
+
+Xsemantics can be used also to write interpreter rules, which can be seen also as the operational semantics of the language.
+
+For the Expressions language we thus introduce another judgment kind:
+
+```
+judgments {
+    ... // as above...
+    interpret |- Expression expression ~> output Object
+}
+```
+
+Note that we assume that we will run the interpreter ONLY on well-typed Expressions program.
+
+We then start writing the rules for this new judgment 
+
+```
+axiom InterpretNumberLiteral
+    G |- NumberLiteral number ~> number.value
+
+axiom InterpretStringLiteral
+    G |- StringLiteral string ~> string.value
+
+axiom InterpretBooleanLiteral
+    G |- BooleanLiteral bool ~> Boolean::valueOf(bool.value)
+```
+
+ The rules for literals are pretty straightforward; note only the case for boolean literals: since the value feature is a string, we need to convert it into an actual boolean.
+
+```
+rule InterpretMinus
+    G |- Minus plus ~> Integer result
+from {
+    G |- plus.left ~> var Integer leftResult
+    G |- plus.right ~> var Integer rightResult
+    result = leftResult.intValue - rightResult.intValue
+}
+
+rule InterpretMultiOrDiv
+    G |- MultiOrDiv multiOrDiv ~> Integer result
+from {
+    G |- multiOrDiv.left ~> var Integer leftResult
+    G |- multiOrDiv.right ~> var Integer rightResult
+    if (multiOrDiv.op == '*')
+        result = leftResult.intValue * rightResult.intValue
+    else
+        result = leftResult.intValue / rightResult.intValue
+}
+
+rule InterpretArithmeticSigned
+    G |- ArithmeticSigned signed ~> Integer result
+from {
+    G |- signed.expression ~> var Integer expResult
+    result = -(expResult)
+}
+```
+
+The above rules rely on the fact that the result of these subexpressions is an `Integer`.
+
+```
+rule InterpretAndOr
+    G |- AndOrExpression andOr ~> Boolean result
+from {
+    G |- andOr.left ~> var Boolean leftResult
+    G |- andOr.right ~> var Boolean rightResult
+    
+    if (andOr.op == "&&")
+        result = leftResult.booleanValue && rightResult.booleanValue
+    else
+        result = leftResult.booleanValue || rightResult.booleanValue
+}
+
+rule InterpretBooleanNegation
+    G |- BooleanNegation neg ~> Boolean result
+from {
+    G |- neg.expression ~> var Boolean expResult
+    result = !expResult
+}
+```
+
+Similarly in case of boolean expressions the result of subexpressions is assumed to be a Boolean.
+
+```
+rule InterpretComparison
+    G |- Comparison comparison ~> Boolean result
+from {
+    empty |- comparison.left ~> var Object leftResult
+    empty |- comparison.right ~> var Object rightResult
+    
+    if (leftResult instanceof String && rightResult instanceof String) {
+        result = leftResult.toString < rightResult.toString
+    } else {
+        // both are int if the expression is well-typed
+        result = (leftResult as Integer) < (rightResult as Integer)
+    }
+}
+
+rule InterpretEquals
+    G |- Equals comparison ~> Boolean result
+from {
+    empty |- comparison.left ~> var Object leftResult
+    empty |- comparison.right ~> var Object rightResult
+    
+    result = leftResult.toString == rightResult.toString
+}
+```
+
+For comparison, the result will be a Boolean; note that we check whether the subexpressions are strings to convert them to a string representation and compare such representation; the only other possible case is that they are both integer (remember, we will only call the interpreter on well-typed programs). Note that for equality we simply convert the result of subexpressions to string and compare the resulting string representation.
+
+```
+rule InterpretPlus
+    G |- Plus plus ~> Object result
+from {
+    G |- plus.left ~> var Object leftResult
+    G |- plus.right ~> var Object rightResult
+    
+    if (leftResult instanceof String || rightResult instanceof String) {
+        var leftString = leftResult.toString
+        var rightString = rightResult.toString
+        result = leftString + rightString
+    } else {
+        // both are int if the expression is well-typed
+        var leftInt = leftResult as Integer
+        var rightInt = rightResult as Integer
+        result = leftInt + rightInt
+    }
+}
+
+rule InterpretVariableRefenrence
+    G |- VariableReference varRef ~> Object result
+from {
+    G |- varRef.ref.expression ~> result
+}
+```
+
+ At this point, the remaining above interpreter rules should be straightforward. 
+
+# Customizations for Expressions
 
 TODO Copying is still in progress, http://xsemantics.sourceforge.net/xsemantics-documentation/Expressions-example.html#Expressions

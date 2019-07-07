@@ -9,8 +9,8 @@ possibly with a terminating `*` in order to import all the classes of that
 Java package (the use of wildcard imports is deprecated though).
 
 Since version 1.3.0 (i.e., after the move to Xbase 2.4) you can also specify
-e[static imports] (wildcard can be used for static imports); Since version 1.4.3
-imports can be specified before defining the `system; this should
+_static imports_ (wildcard can be used for static imports); Since version 1.4.3
+imports can be specified before defining the `system`; this should
 be the preferred way (for backward compatibility, imports can also be specified
 after the system definition, but it is better not to mix the two forms). 
 
@@ -27,9 +27,9 @@ getContainerOfType(o, typeof(EClass))
 EcoreUtil2.getContainerOfType(o, typeof(EClass))
 ```
 
-You can also specify e[static extension imports] (you may know such feature
+You can also specify _static extension imports_ (you may know such feature
 from Xtend, and it has exactly the same semantics), so that you can
-use all the imported methods as e[extension methods]; for example
+use all the imported methods as _extension methods_; for example
 
 ```
 import static extension org.eclipse.xtext.EcoreUtil2.*
@@ -43,7 +43,7 @@ o.getContainerOfType(typeof(EClass))
 Content assist for Java types is provided, which automatically
 inserts the corresponding import statement.
 
-The menu e["Organize Imports"] is also available for Xsemantics files.
+The menu _"Organize Imports"_ is also available for Xsemantics files.
 
 section:Copyright[Copyright]
 
@@ -56,7 +56,7 @@ copyright "(C) This is a test\ncopyright header."
 
 section:Fields[Fields]
 
-You can then specify e[fields] in an Xsemantics system, using basically the
+You can then specify _fields_ in an Xsemantics system, using basically the
 same syntax of Xbase variable declarations, here are some examples:
 
 ```
@@ -73,10 +73,10 @@ val bar2 = new MyOtherUtilityClass()
 Fields can also be declared as `extension`
 (you may know such feature
 from Xtend, and it has exactly the same semantics), so that you can
-use all the methods of the corresponding type as e[extension methods]; for example,
+use all the methods of the corresponding type as _extension methods_; for example,
 assuming this class
 
-code[Java][
+```
 import java.util.List;
 
 public class MyExtensions {
@@ -84,11 +84,11 @@ public class MyExtensions {
 		// ...
 	}
 }
-]
+```
 
 We can write
 
-code[Xsemantics][
+```
 /* a utility field */
 var extension MyExtensions myextensions = new MyExtensions
 
@@ -100,19 +100,19 @@ from {
 	val list = newArrayList()
 	list.printList // printList comes from MyExtensions
 }
-]
+```
 
 Fields can be annotated with Java annotations, e.g.,
 
-code[Xsemantics][
+```
 @Inject
 var MyClass foo
-]
+```
 
-As a shortcut for injected fields, you can declare code[Xsemantics][inject] fields
-(code[Xsemantics][inject] fields can also be specified as code[Xsemantics][extension] fields):
+As a shortcut for injected fields, you can declare `inject` fields
+(`extension` fields):
 
-code[Xsemantics][
+```
 inject MyClass foo
 inject extension MyOtherUtilityClass bar
 ]
@@ -123,44 +123,44 @@ that will be instantiated through Guice injection.
 
 In particular,
 
-code[Xsemantics][
+```
 inject MyClass foo
 ]
 
 can be seen as a shortcut for
 
-code[Xsemantics][
+```
 @Inject
 var MyClass foo
-]
+```
 
-NOTE: Until version 1.7.1, only code[Xsemantics][inject] fields could be specified; the more general
+NOTE: Until version 1.7.1, only `inject` fields could be specified; the more general
 syntax for field definition has been introduced in version 1.7.2.
 
 section:Judgments[Judgments]
 
-Then, you have to declare the e[judgments] of your system;
+Then, you have to declare the _judgments_ of your system;
 a judgment consists of
 
 ul[
 	item[a name, which has to be unique in the system;]
-	item[a e[judgment symbol] that can be chosen from some predefined symbols;]
-	item[the e[parameters] of the judgment; parameters of a judgments are separated by
-	a e[relation symbol] that can be chosen from some predefined symbols;]
+	item[a _judgment symbol_ that can be chosen from some predefined symbols;]
+	item[the _parameters_ of the judgment; parameters of a judgments are separated by
+	a _relation symbol_ that can be chosen from some predefined symbols;]
 ]
 
 The parameters can be
 
 ul[
 item[input parameters, in that case they are declared as Java parameters;]
-item[output parameters, in that case you use the keyword code[output] followed
+item[output parameters, in that case you use the keyword `output` followed
 by the Java type of the output parameter.]
 ]
 
 For instance, these are some examples of judgments, using the
 classes from EMF Ecore, and other Java classes
 
-code[Xsemantics][
+```
 system my.test.System
 
 import org.eclipse.emf.ecore.*
@@ -173,14 +173,14 @@ judgments {
 	// nonsense judgment, just a demo
 	foobar ||- List<EObject> objects |> output String <~ EClass context
 }
-]
+```
 
 A judgment can have at least one input parameter, and at most three output
 parameters (the latter limitation does not seem to have an impact, since
 it is rare to want more than three ouput parameters, but of course, it is
 easy to remove this limitation in case).
 
-A judgment without output parameters is also called e[predicate judgment].
+A judgment without output parameters is also called _predicate judgment_.
 
 Once you declared the judgments of your system, you can start declaring the rules.
 
@@ -188,18 +188,18 @@ Each rule consists of
 
 ul[
 item[a name, which has to be unique in the system;]
-item[a e[rule conclusion];]
-item[the e[premises] of the rule;]
+item[a _rule conclusion_;]
+item[the _premises_ of the rule;]
 ]
 
 The rule conclusion consists of
 
 ul[
-item[the name of the e[environment] of a rule (any identifier, see
+item[the name of the _environment_ of a rule (any identifier, see
 also ref:CodeGeneration[the section about rule environment]);]
-item[a e[judgment symbol];]
-item[the e[parameters] of the rules, which are separated by
-a e[relation symbol] that can be chosen from some predefined symbols;]
+item[a _judgment symbol_;]
+item[the _parameters_ of the rules, which are separated by
+a _relation symbol_ that can be chosen from some predefined symbols;]
 ]
 
 The things that make a rule belong to a specific judgment are, as you can
@@ -209,7 +209,7 @@ corresponding types of the judgment (or exactly the same Java types).
 Two rules belonging to the same judgment must differ for at least one input
 parameter's type.
 
-code[Xsemantics][
+```
 rule MyFirstTypeRule  // a rule for the judgment 'type'
 	G |- EObject o : EClassifier result
 from { /* premises */ }
@@ -242,10 +242,10 @@ from { /* premises */ }
 rule MyThirdSubtypeRule  // a rule for the judgment 'subtype'
 	G |- EObject o1 <: EClass c2
 from { /* premises */ }
-]
+```
 
-The premises of a rule which are specified in a code[from] block can be
-any Xbase expression, or a e[rule invocation] (see also ref:RuleInvocations[]).
+The premises of a rule which are specified in a `from` block can be
+any Xbase expression, or a _rule invocation_ (see also ref:RuleInvocations[]).
 If you think of a rule
 declaration as a function declaration, then a rule invocation corresponds
 to function invocation, thus you must specify the environment to pass
@@ -253,7 +253,7 @@ to the rule, and the arguments, both input and output arguments.
 
 At runtime, the system will select the most appropriate rule according
 to the runtime types of the passed argument (similar to
-e[polymorphic dispatch] mechanism).
+_polymorphic dispatch_ mechanism).
 
 In the premises you can assign values to the output parameters; and
 when you invoke another rule, upon return, the output arguments will have
@@ -268,30 +268,30 @@ it will fail if the invoked rule fails.
 
 For instance, consider these implementations:
 
-code[Xsemantics][
+```
 rule MyFirstTypeRule  // a rule for the judgment 'type'
 	G |- EObject o : EClassifier result
 from {
 	o.eClass != null
 	result = o.eClass
 }
-]
+```
 
-This rules requires that the feature code[eClass] of the passed code[EObject]
-is not null, and the assigns the output parameter code[result].
+This rules requires that the feature `eClass0` of the passed `EObject`
+is not null, and the assigns the output parameter `result`.
 
-code[Xsemantics][
+```
 rule MyFirstSubtypeRule  // a rule for the judgment 'subtype'
 	G |- EObject o1 <: EObject o2
 from {
 	G |- o1 <: o2.eClass
 }
-]
+```
 
 This rule simply invokes another rule (in this case of the same judgment), passing
 arguments (note that arguments can be any Xbase expression).
 
-code[Xsemantics][
+```
 rule MyThirdSubtypeRule  // a rule for the judgment 'subtype'
 	G |- EObject o1 <: EClass c2
 from {
@@ -299,40 +299,40 @@ from {
 	G |- o1 : o1Type
 	G |- o1Type <: c2
 }
-]
+```
 
-This rule declares a local variable code[o1Type] which will be passed (as an output
+This rule declares a local variable `o1Type` which will be passed (as an output
 argument) to a rule invocation (of another judgment: indeed rules can invoke
 any other rule in the system, even belonging to a different judgment).
-If the rule invocation succeeds, the local variable code[o1Type] will contain
+If the rule invocation succeeds, the local variable `o1Type` will contain
 the output result of the invoked rule.  Then, it will invoke another rule. 
 
-code[Xsemantics][
+```
 rule MySecondSubtypeRule  // a rule for the judgment 'subtype'
 	G |- EClass c1 <: EClass c2
 from { /* premises */ }
-]
+```
 
 The rule conclusion elements corresponding to output parameters can also
 be Xbase expressions; for instance we could have written (compare it with
 the above code for the same rule).
 
-code[Xsemantics][
+```
 rule MyFirstTypeRule  // a rule for the judgment 'type'
 	G |- EObject o : o.eClass
 from {
 	o.eClass != null
 }
-]
+```
 
 Moreover, if a rule does not require any premise, we can use a special
-form of rules, called indeed e[axiom]s
+form of rules, called indeed _axiom_s
 
-code[Xsemantics][
+```
 // assuming we don't want to do any check
 axiom MyFirstTypeRule  // a rule for the judgment 'type'
 	G |- EObject o : o.eClass
-]
+```
 
 .
 
@@ -344,8 +344,8 @@ in the block.
 
 section2:OrBlocks[Or Blocks]
 
-If we want to have premises (or blocks of premises) in logical e[or] relation,
-we can use the operator code[or], which separates blocks of
+If we want to have premises (or blocks of premises) in logical _or_ relation,
+we can use the operator `or`, which separates blocks of
 premises; if (and only if) one of the premises of the first block fails, we
 go to the second block, etc.
 
@@ -359,7 +359,7 @@ when the expression is used in a block, NOT in a closure block.
 It is crucial to understand when a boolean expression is considered
 as a premise since when a premise fails the whole rule fails.
 
-code[Xsemantics][
+```
 ...
 from {
 	a != b // boolean premise
@@ -372,7 +372,7 @@ from {
 		{ a != b } // boolean premise
 	\] 
 }
-]
+```
 
 section2:RuleInvocations[Rule Invocations]
 
@@ -385,25 +385,25 @@ invocation is not an expression, thus you need to included it in a block.
 
 For instance
 
-code[Xsemantics][
+```
 if ( G |- t1 <: t2 ) {... // SYNTAX ERROR
-]
+```
 
 will issue an error, while this form is accepted:
 
-code[Xsemantics][
+```
 if ( {G |- t1 <: t2} ) {... // OK, provided it refers to a predicate judgment
-]
+```
 
 This limitation does not hold for lambda expressions, thus you
 can simply write:
 
-code[Xsemantics][
+```
 mytypes.forall\[ t | G |- t <: MyType \]
 mytypes.exists\[ t | G |- t <: MyType \]
-]
+```
 
-with the expected semantics ("for all elements of code[mytypes] the predicate
+with the expected semantics ("for all elements of `mytypes` the predicate
 judgment must hold", similarly "does an element, satisfying the judgement, exist?").
 
 section2:Environment[Rule Environment]
@@ -413,15 +413,15 @@ The concept of rule environment is taken from the type theory
 we usually use the letter G for the examples, but you can use any
 valid identifier).  It can be used to pass additional argument to rules.
 If you want to be sure to pass an empty environment when invoking a rule
-you can use the keyword code[empty].
+you can use the keyword `empty`.
 
 Furthermore, when passing an environment during a rule invocation, you
-can specify additional e[environment mapping], using the syntax
-code[key <- value], where you can use any Xbase expression;
+can specify additional _environment mapping_, using the syntax
+`key <- value`, where you can use any Xbase expression;
 you can also pass an environment with additional
 mappings separated by a comma (or even build an environment from scratch
 by specifyin all the mappings, still separated by a comma); for instance
-code[G, x <- 'foo', y <- 10] or code[x <- o.eClass, y <- (o.eClass.name == 'foo')],
+`G, x <- 'foo', y <- 10` or `x <- o.eClass, y <- (o.eClass.name == 'foo')`,
 etc.
 
 Note that when you pass an environment to a rule with additional mappings,
@@ -432,13 +432,13 @@ will be overwritten.  Thus, the rule environment passed to a rule acts
 in a stack manner.
 
 Inside the premises, you can access the environment using the predefined
-function code[env] with the following syntax
+function `env` with the following syntax
 
-code[env(<environment ID>, <key>, <expected Java type>)]
+`env(<environment ID>, <key>, <expected Java type>)`
 
 for instance,
 
-code[Xsemantics][
+```
 rule MyFirstTypeRule  // a rule for the judgment 'type'
 	G |- EObject o : o.eClass
 from {
@@ -446,9 +446,9 @@ from {
 	// and request it to be an instance of EClassifier
 	var i = env(G, o.eClass.name, EClassifier)
 }
-]
+```
 
-The code[env] function will fail (and make the rule fail) if no
+The `env` function will fail (and make the rule fail) if no
 mapping is found in the passed environment or if the mapped value
 is not an instance of the specified Java class.
 
@@ -464,17 +464,17 @@ failed and a string representation of the arguments
 (see also ref:StringRepresentation[]).
 
 However, usually you may want to customize error information genetated
-by your system; you can do this with a custom e[error specification]
+by your system; you can do this with a custom _error specification_
 which consists of
 
 ul[
-item[code[error] and a string for the error]
-item[code[source] and an codeRef[org.eclipse.emf.ecore.EObject] specifying the object the error refers to
+item[`error` and a string for the error]
+item[`source` and an codeRef[org.eclipse.emf.ecore.EObject] specifying the object the error refers to
 (optional)]
-item[code[feature] and an codeRef[org.eclipse.emf.ecore.EStructuralFeature] specifying the feature of the object 
+item[`feature` and an codeRef[org.eclipse.emf.ecore.EStructuralFeature] specifying the feature of the object 
 containing the error (optional)]
-item[code[data] and any Java codeRef[java.lang.Object] containing any additional information you want to
-store in the error (optional), e[since version 1.7.0]]
+item[`data` and any Java codeRef[java.lang.Object] containing any additional information you want to
+store in the error (optional), _since version 1.7.0_]
 ]
 
 Error specifications can appear
@@ -487,7 +487,7 @@ over the judgment's error specification]
 item[after an explicit failure (ref:ExplicitFailure[])]
 ]
 
-code[Xsemantics][
+```
 judgments {
 	type |- EObject obj : output EClassifier
 		error "cannot type " + stringRep(obj)
@@ -503,48 +503,48 @@ rule EClassCase
 			feature EcorePackage::eINSTANCE.ENamedElement_Name
 			data "Some additional data for the error"
 from {...}
-]
+```
 
 section2:ExplicitFailure[Explicit Failure]
 
-By using the keyword code[fail] you can implement an explicit failure
-of the current premise block; After the code[fail] it would be good
+By using the keyword `fail` you can implement an explicit failure
+of the current premise block; After the `fail` it would be good
 to use also an error specification (ref:ErrorSpecification[]).  Indeed,
 explicit failure is really useful in conjunction with an error specification
-(to specify an informative error) and an code[or].  For instance,
+(to specify an informative error) and an `or`.  For instance,
 
-code[Xsemantics][
+```
 o.eClass.EAllSuperTypes.contains(s)
 or
 fail 
 	error "my custom error"
 	source o
-]
+```
 
 section2:PreviousFailure[Accessing Previous Failure of an Or Block]
 
-Since version 1.7.0, in an e[or] expression or block (see ref:OrBlocks[]) it is possible to access error information generated 
-in the previous or block.  This can be achieved by using the implicit variable code[previousFailure]
-which is of type codeRef[org.eclipse.xsemantics.runtime.RuleFailedException] and can be assumed NOT code[null].
+Since version 1.7.0, in an _or_ expression or block (see ref:OrBlocks[]) it is possible to access error information generated 
+in the previous or block.  This can be achieved by using the implicit variable `previousFailure`
+which is of type codeRef[org.eclipse.xsemantics.runtime.RuleFailedException] and can be assumed NOT `null`.
 Of course, such variable is available only in or blocks after the first one, unless the first or block
 is itself contained in an outer or block.
 
 This can be used together with all the other error features shown above; here's a simple
 example
 
-code[Xsemantics][
+```
 {
   ...
 } or {
   ...
   fail
     error "this error, caused by " + previousFailure.message
-]
+```
 
 If you inject in your system definition, as extension, a codeRef[org.eclipse.xsemantics.runtime.TraceUtils] field
 (see ref:Fields[]) you can also use it to process the previousFailure; for instance
 
-code[Xsemantics][
+```
 inject extension TraceUtils traceUtils
 
     ...
@@ -558,11 +558,11 @@ inject extension TraceUtils traceUtils
                     // note the TraceUtils.failureTraceAsString
                     // used as an extension method
             }
-]
+```
 
-Other examples follow (also using the code[data] element of an error specification, ref:ErrorSpecification[]:
+Other examples follow (also using the `data` element of an error specification, ref:ErrorSpecification[]:
 
-code[Xsemantics][
+```
     {
         ...
     }
@@ -572,9 +572,9 @@ code[Xsemantics][
             error "data from failure: " +
                 previousFailure.getErrorInformations.head.getData
     }
-]
+```
 
-code[Xsemantics][
+```
 inject extension TraceUtils traceUtils
 
     {
@@ -588,7 +588,7 @@ inject extension TraceUtils traceUtils
             error "data from failure: " +
                 previousFailure.failureAsList.last.errorInformations.head.^data
     }
-]
+```
 
 section2:StringRepresentation[String Representation]
 
@@ -603,18 +603,18 @@ class to use the string which corresponds to the object in the program.
 However, you can bind your own implementation of codeRef[org.eclipse.xsemantics.runtime.StringRepresentation]
 in the runtime module 
 
-code[Java][
+```
 public Class<? extends StringRepresentation> bindStringRepresentation() {
 	return MyDslStringRepresentation.class;
 }
-]
+```
 
 In your custom implementation you can provide a string representation for the
 classes of your model; codeRef[org.eclipse.xsemantics.runtime.StringRepresentation] relies
-on polymorphic dispatch, and you only need to implement methods code[stringRep]
+on polymorphic dispatch, and you only need to implement methods `stringRep`
 for specific classes of your model (actually for any Java class), e.g.,
 
-code[Java][
+```
 public class MyDslStringRepresentation extends StringRepresentation {
 
 	protected String stringRep(MyModelClass e) {
@@ -629,44 +629,44 @@ public class MyDslStringRepresentation extends StringRepresentation {
 		return "'" + s + "'";
 	}
 }
-]
+```
 
 Note that these methods are protected: if one needs to use 
 codeRef[org.eclipse.xsemantics.runtime.StringRepresentation] directly, this class
-provides the public method code[String string(Object o)].
+provides the public method `String string(Object o)`.
 
 In an Xsemantics system, you can get a string representation (through the
 injected codeRef[org.eclipse.xsemantics.runtime.StringRepresentation]) by simply
-calling code[stringRep()]; this is useful for error specifications 
+calling `stringRep()`; this is useful for error specifications 
 (ref:ErrorSpecification[]), for instance
 
-code[Xsemantics][
+```
 judgments {
 	type |- EObject obj : output EClassifier
 		error "cannot type " + stringRep(obj)
 }
-]
+```
 
 section2:GetAll[Graph Closures (getAll)]
 
 Typically, in a DSL, when performing checks or interpretation, we need to
-follow recursively a certain feature (e.g., code[superType] of
+follow recursively a certain feature (e.g., `superType` of
 an entity in the domain model example); however, 
 the AST for an Xtext language might be a graph due to references,
 and thus it might contain cycles (without implying that the program is incorrect).
 Thus, such recursive inspection of the graph might lead to an infinite loop. 
 In a manual Java implementation we thus would have to keep track of the visited
-nodes while inspecting the graph (to compute the e[closure] of the graph).
+nodes while inspecting the graph (to compute the _closure_ of the graph).
 
 To compute the ``closure'' of a graph, Xsemantics provides a predefined function
 which allows to collect nodes in a graph according to EMF features avoiding
 loops:
 
-code[
+```
 getAll(eObject, feature to collect, feature to follow, expected type)
-]
+```
 
-An invocation of code[getAll] will return a list of ``expected
+An invocation of `getAll` will return a list of ``expected
 type'', built by collecting all the elements from ``feature to collect'' of the
 specified ``eObject'', and recursively collecting such elements by following the
 feature ``feature to follow'', but avoid possible loops in the EMF graph
@@ -678,15 +678,15 @@ ref:FJTyping[].
 section:Auxiliary[Auxiliary Functions]
 
 Before declaring judgments, one can also declare some auxiliary
-function signatures (e[auxiliary descriptions]), which have the following shape:
+function signatures (_auxiliary descriptions_), which have the following shape:
 
-code[Xsemantics][
+```
 // auxiliary descriptions
 auxiliary {
 	myFun(<parameters>) : <returntype>
 	myFun2(<parameters>) /* no return type */
 }
-]
+```
 
 Then, before defining the rules for your system, you can specify
 auxiliary function implementations for the corresponding
@@ -695,11 +695,11 @@ auxiliary descriptions.
 In an auxiliary function definition the return type must not be declared
 (the one specified in the corresponding auxiliary description will be used).
 
-code[Xsemantics][
+```
 // auxiliary functions examples
 auxiliary myFun(EObject o, String s) { ... }
 auxiliary myFun(EClass o, String s) { ... }
-]
+```
 
 The things that make an auxiliary function belong to a specific auxiliary
 description are the name and
@@ -718,36 +718,36 @@ Auxiliary functions are used in the FJ example (ref:FJTypeSystem[]).
 
 section:CheckRules[Rules for Validator: checkrule]
 
-In a Xsemantics system you can also write special rules, e[checkrule]s, which
-do not belong to any judgment, and are then used to generate code[@Check] methods
+In a Xsemantics system you can also write special rules, _checkrule_s, which
+do not belong to any judgment, and are then used to generate `@Check` methods
 of the generated Java validator.
 
 Such rules are of the shape
 
-code[Xsemantics][
+```
 checkrule RuleName for
 	JavaType objectToCheck
 from {
 	// premises
 }
-]
+```
 
-The code[from] block is just the same as in standard rules, but remember
+The `from` block is just the same as in standard rules, but remember
 that these check rules do not receive any rule environment.
 
-Xsemantics will generate a Java validator with a code[@Check] method for each
-code[checkrule] (see also ref:GeneratedValidator[]);
+Xsemantics will generate a Java validator with a `@Check` method for each
+`checkrule` (see also ref:GeneratedValidator[]);
 just like in Java validator for Xtext languages, you can have
-many code[checkrule]s for the same JavaType (provided the rule name is unique).
+many `checkrule`s for the same JavaType (provided the rule name is unique).
 
 section:SystemExtension[Extend another System]
 
-When defyining a system it is also possible to e[extend] another
-Xsemantics system, using code[Xsemantics][extends] followed by
+When defyining a system it is also possible to _extend_ another
+Xsemantics system, using `extends` followed by
 the fully qualified name of the system to extend.
 For instance, given this system
 
-code[Xsemantics][
+```
 system my.test.System
 
 import org.eclipse.emf.ecore.*
@@ -761,34 +761,34 @@ judgments {
 
 axiom EObjectType
 	G |- EObject obj : obj.eClass
-]
+```
 
 one can specify another system in terms of this one:
 
-code[Xsemantics][
+```
 system my.test.ExtendedSystem extends my.test.System
 
 ...
-]
+```
 
-An extended system implicitly e[inherits] from the e[super] system
+An extended system implicitly _inherits_ from the _super_ system
 all judgments and rules (and check rules).
 
-In the extended system one can code[Xsemantics][override] a judgment and
+In the extended system one can `override` a judgment and
 any rules and check rules; in all cases the name and the kind of the redefined
 element must be the same.  An axiom in a super system can be turned into
 a rule in the extended system and vice versa.
 
 If in an extended system we try to declare a judgment, rule, checkrule
 with the same name of the ones present in the super system, without
-code[Xsemantics][override], we will get an error.
+`override`, we will get an error.
 
 For instance, we can override a judgment of the super system changing the
 names of parameters and error specifications; similarly for rules and check
 rules (and provide a different implementation):
 
 
-code[Xsemantics][
+```
 system my.test.ExtendedSystem extends my.test.System
 
 import org.eclipse.emf.ecore.*
@@ -808,7 +808,7 @@ override rule EObjectType
 from {
 	// some premises
 }
-]
+```
 
 An example of system extension will be shown in
 ref:MoreInvolvedExpressionsSystem[].
@@ -822,38 +822,38 @@ ul[
 	all the implementations of the system's rules and auxiliary functions;]
 	item[A codeRef[org.eclipse.xtext.validation.AbstractDeclarativeValidator]
 	subclass,
-	with the same name of the system with suffix code[Validator] 
+	with the same name of the system with suffix `Validator` 
 	(in particular, if the
-	code[Xsemantics][validatorExtends] clause, ref:validatorExtends[],
+	`validatorExtends] clause, ref:validatorExtends[`,
 	is not used,
 	then the generated validator inherits from 
 	codeRef[org.eclipse.xtext.validation.AbstractDeclarativeValidator],
-	otherwise it will inherit from the one specified with code[Xsemantics][validatorExtends]) ; ]
+	otherwise it will inherit from the one specified with `validatorExtends]) ; `
 ]
 
 The generated classes rely on Google injection, so you must not
 instantiate them directly, but only via injection.
 
 Note that the Java code generated by Xsemantics will depend only
-on the plugin code[org.eclipse.xsemantics.runtime].  Thus, in case you want to deploy
+on the plugin `org.eclipse.xsemantics.runtime`.  Thus, in case you want to deploy
 your Xtext language implemented making use of Xsemantics, your language will
 not need to depend on the whole Xsemantics SDK.
 
-section2:GeneratedPackage[The Generated Java Packages]
+section2:GeneratedPackag_The Generated Java Packages_
 
 Xsemantics will generate the Java classes into Java packages according to
 the fully qualified name specified for your system.
 
 For example, given this system fully qualified name
 
-code[Xsemantics][
+```
 system org.eclipse.xsemantics.example.fj.typing.FjTypeSystem
-]
+```
 
 The generated Java class for the rule system (ref:GeneratedSystem) will
-be generated in the Java package code[org.eclipse.xsemantics.example.fj.typing] and
+be generated in the Java package `org.eclipse.xsemantics.example.fj.typing` and
 the generated Java validator (ref:GeneratedValidator) will be generated in the
-package code[org.eclipse.xsemantics.example.fj.typing.validation].
+package `org.eclipse.xsemantics.example.fj.typing.validation`.
 
 If you plan to reuse these Java classes in other Eclipse projects
 (e.g., in the UI project or in the test project), please make sure to
@@ -866,31 +866,31 @@ public methods for the judgments and auxiliary functions of your system.
 For instance, if you have
 
 ul[
-	item[a judgment called e[myjudgment]]
-	item[which takes two input parameters of Java types e[MyClass1] and e[MyClass2]]
-	item[and an output parameter of Java type e[MyOutputClass]]
+	item[a judgment called _myjudgment_]
+	item[which takes two input parameters of Java types _MyClass1_ and _MyClass2_]
+	item[and an output parameter of Java type _MyOutputClass_]
 ]
 
-code[Xsemantics][
+```
 judgments {
 	myjudgment |- MyClass1 arg1 : MyClass2 arg2 : output MyOutputClass
 }
-]
+```
 
 the generated Java system will feature three public methods
 
-code[Java][
+```
 public Result<MyOutputClass> myjudgment(MyClass1 arg1, MyClass2 arg2)
 public Result<MyOutputClass> myjudgment(RuleEnvironment env,
 	MyClass1 arg1, MyClass2 arg2)
 public Result<MyOutputClass> myjudgment(
 	RuleEnvironment env, RuleApplication trace,
 	MyClass1 arg1, MyClass2 arg2)
-]
+```
 
 The class codeRef[org.eclipse.xsemantics.runtime.Result] is part of Xsemantics runtime,
 and it is a wrapper for the actual result value (that can be retrieved
-with method code[getValue()]) and a possible failure
+with method `getValue()`) and a possible failure
 (in the shape of a codeRef[org.eclipse.xsemantics.runtime.RuleFailedException]).
 
 A similar generation patterns is used for auxiliary descriptions
@@ -898,7 +898,7 @@ A similar generation patterns is used for auxiliary descriptions
 codeRef[org.eclipse.xsemantics.runtime.Result] and 
 codeRef[org.eclipse.xsemantics.runtime.RuleFailedException] is declared to be thrown).
 
-The value in the result will be code[null] if the judgment rule failed;
+The value in the result will be `null` if the judgment rule failed;
 in that case you might want to inspect the codeRef[org.eclipse.xsemantics.runtime.RuleFailedException].
 In particular, you might want to use the utility methods of
 codeRef[org.eclipse.xsemantics.runtime.TraceUtils] to get the stack of all
@@ -906,13 +906,13 @@ the rule failures (also already formatted as an indented string).
 
 In case the judgment has two output parameters, the class
 codeRef[org.eclipse.xsemantics.runtime.Result2] will be used which acts as a pair
-(thus the two values can be obtained with methods code[getFirst()] and
-code[getSecond()], respectively); similarly for three output
+(thus the two values can be obtained with methods `getFirst()` and
+`getSecond()`, respectively); similarly for three output
 parameters, codeRef[org.eclipse.xsemantics.runtime.Result3] (with the
-additional method code[getThird()]).
+additional method `getThird()`).
 
-If the judgment has no output parameter (e[predicate judgment]), the type of the result will
-be codeRef[java.lang.Boolean], i.e., code[Result<Boolean>].
+If the judgment has no output parameter (_predicate judgment_), the type of the result will
+be codeRef[java.lang.Boolean], i.e., `Result<Boolean>`.
 
 For such judgments some additional utility methods are generated, which
 allow you to just check whether the predicate succeded
@@ -920,16 +920,16 @@ allow you to just check whether the predicate succeded
 pass a trace you can still inspect how the judgment succeded).
 For instance, consider this predicate judgment
 
-code[Xsemantics][
+```
 judgments {
 	mypredjudgment |- MyClass1 arg1 : MyClass2 arg2 
 }
-]
+```
 
 the generated Java system will feature three additional public methods
 (note the suffix "Succeded"):
 
-code[Java][
+```
 // same generated methods as before, plus:
 public Boolean myjudgmentSucceeded(MyClass1 arg1, MyClass2 arg2)
 public Boolean myjudgmentSucceeded(RuleEnvironment env,
@@ -937,7 +937,7 @@ public Boolean myjudgmentSucceeded(RuleEnvironment env,
 public Boolean myjudgmentSucceeded(
 	RuleEnvironment env, RuleApplication trace,
 	MyClass1 arg1, MyClass2 arg2)
-]
+```
 
 The first generated method basically only takes the arguments specified in the
 judgment.  With the second version, you can also pass an environment
@@ -947,11 +947,11 @@ an instance of codeRef[org.eclipse.xsemantics.runtime.RuleApplicationTrace] if t
 method terminates with success you can then inspect the trace of all the rules
 invoked together with the values used in the rules.  If the judgment fails,
 you will see also the rules that failed in the rule application trace.
-By using the method code[traceAsString(RuleApplicationTrace)] of
+By using the method `traceAsString(RuleApplicationTrace)` of
 codeRef[org.eclipse.xsemantics.runtime.TraceUtils] you will have a string representation
 indented, with the following idea
 
-code[
+```
 final result provided by rule MyRule
  rule 1 used by MyRule to get to the result
   rule 2 used by rule 1
@@ -960,12 +960,12 @@ final result provided by rule MyRule
  rule 1a used by MyRule to get to the result
   rule 2a used by rule 1a
   ...
-]
+```
 
 An example of usage of traces is shown in ref:ExpressionsCodeGeneration[]
 for the Expressions language example.
 
-The generated Java system will contain also e[issue codes] (as public string
+The generated Java system will contain also _issue codes_ (as public string
 constants) that will be used by the generated validator when a rule fails.
 This can be useful to then implement quickfixes for specific failures.
 
@@ -974,10 +974,10 @@ section2:GeneratedValidator[The Generated Java Validator]
 From a system definition Xsemantics also generates a Java
 class (which extends codeRef[org.eclipse.xtext.validation.AbstractDeclarativeValidator]).
 If you plan to use this generated validator, because you defined
-some e[checkrule]s (ref:CheckRules[]), it is better to specify
-the code[Xsemantics][validatorExtends] clause in order to have
+some _checkrule_s (ref:CheckRules[]), it is better to specify
+the `validatorExtends` clause in order to have
 a validator which extends the validator that Xtext generated for you
-in the code[src-gen] folder.
+in the `src-gen` folder.
 This is detailed in ref:validatorExtends[].  If this clause is not
 specified, using the generated validator requires some more work,
 as detaild in ref:withoutValidatorExtends[].
@@ -985,67 +985,67 @@ as detaild in ref:withoutValidatorExtends[].
 section3:validatorExtends[The validatorExtends clause]
 
 Recently, the
-code[Xsemantics][validatorExtends] clause was introduced in order
+`validatorExtends` clause was introduced in order
 to specify the base class of the generated validator.
-Using this clause (right after the code[Xsemantics][system] definition),
+Using this clause (right after the `system` definition),
 the generated validator will be already easily usable: all that remains
-to do is to modify your DSL validator in your code[src] folder
+to do is to modify your DSL validator in your `src` folder
 so that it extends the validator by Xsemantics.
 
-Note that code[Xsemantics][validatorExtends] cannot be used
+Note that `validatorExtends` cannot be used
 together with system extension (ref:SystemExtension[]): in case of
 system extension, the generated validator will automatically extend
 the generated validator of the super system.
 
-The code[Xsemantics][validatorExtends] clause requires a
+The `validatorExtends` clause requires a
 codeRef[org.eclipse.xtext.validation.AbstractDeclarativeValidator]
 subclass (the content assist will filter completions accordingly).
 The class which should be specified is the class which Xtext
-generated for you in the code[src-gen] folder
-(which should be of the shape code[AbstractMyDslJavaValidator]).
-Then, the validator class in the code[src] folder should be modified
+generated for you in the `src-gen` folder
+(which should be of the shape `AbstractMyDslJavaValidator`).
+Then, the validator class in the `src` folder should be modified
 so that it extends the validator class generated by Xsemantics.
 
 For instance, if your validator initially looks like:
 
-code[Java][
+```
 public class MyDslJavaValidator extends AbstractMyDslJavaValidator {
-]
+```
 
 In your system definition you should specify
 
-code[Xsemantics][
+```
 system org.my.dsl.MyDslSemantics
 
 validatorExtends org.my.dsl.validation.AbstractMyDslJavaValidator
-]
+```
 
-And then, your original Java validator (in the code[src] folder)
+And then, your original Java validator (in the `src` folder)
 should be modified so that it
 extends the validator generated by Xsemantics:
 
-code[Java][
+```
 public class MyDslJavaValidator extends MyDslSemanticsValidator {
-]
+```
 
 The examples described in ref:Expressions[] and in
-ref:Lambda[] use the code[Xsemantics][validatorExtends] clause.
+ref:Lambda[] use the `validatorExtends` clause.
 
 section3:withoutValidatorExtends[Without the validatorExtends clause]
 
 If the
-code[Xsemantics][validatorExtends] clause is not used in the
+`validatorExtends` clause is not used in the
 Xsemantics system definition,
 the validator generated by Xsemantics cannot be used (i.e., injected) directly, 
 since it does
-not implement the method code[getEPackages]; so, considering the project
-you have just created, the advised way of using it is to copy the code[getEPackages]
-from the abstract validator generated by Xtext, e.g., code[AbstractMyDslJavaValidator],
-into your code[MyDslJavaValidator], and then make your validator inherit
-from the validator generated by Xsemantics, e.g., code[MyDslSystemValidator].
+not implement the method `getEPackages`; so, considering the project
+you have just created, the advised way of using it is to copy the `getEPackages`
+from the abstract validator generated by Xtext, e.g., `AbstractMyDslJavaValidator`,
+into your `MyDslJavaValidator`, and then make your validator inherit
+from the validator generated by Xsemantics, e.g., `MyDslSystemValidator`.
 Summarizing, for this example your validator should look like this:
 
-code[Java][
+```
 public class MyDslJavaValidator extends MyDslSystemValidator {
 	// copied from AbstractMyDslJavaValidator
 	@Override
@@ -1055,12 +1055,12 @@ public class MyDslJavaValidator extends MyDslSystemValidator {
 		return result;
 	}
 }
-]
+```
 
 The example described in ref:FJ[] uses this technique.
 
 A better way to use the generated validator is to rely on the
-code[Xsemantics][validatorExtends] clause as detailed in ref:validatorExtends[].
+`validatorExtends] clause as detailed in ref:validatorExtends[`.
 
 section2:ErrorGeneration[Error Marker Generation]
 
@@ -1074,7 +1074,7 @@ that related to an codeRef[org.eclipse.emf.ecore.EObject] which corresponds to
 an actual node in the AST.  Note that this error information can be customized in
 a Xsemantics system by explicit error specifications (see ref:ErrorSpecification[]
 and ref:ExplicitFailure[]), thus, you should keep in mind the above strategy when
-using code[source] (and code[feature]) in an error specification.
+using `source` (and `feature`) in an error specification.
 
 Furthermore, the validator will not use ALL the error information referring
 to nodes in the AST: by default it will use the inner most error information
@@ -1085,15 +1085,15 @@ is important for generating an error.
 For instance, if you consider the example of expressions (ref:Expressions[])
 and the following expression which cannot be typed
 
-code[
+```
 i = (1 + 5) - (10 * true)
-]
+```
 
 the generated validator will generated an error marker to the inner most
-subexpression which made the typing failed, i.e., code[10 * true].
+subexpression which made the typing failed, i.e., `10 * true`.
 
 Remember that in an error specification (see ref:ErrorSpecification[]) you can
-also specify the code[feature] for error generation, and in that case the
+also specify the `feature` for error generation, and in that case the
 validator will use also the specified feature for generating the error marker.
 
 The generated validator relies on an injected codeRef[org.eclipse.xsemantics.runtime.validation.XsemanticsValidatorFilter]
@@ -1129,7 +1129,7 @@ When caching is enabled in Xsemantics system specification,
 then Xsemantics will generated Java code that automatically
 uses the cache.
 caching is enabled on a per-judgment and per-auxiliary description basis, 
-using the keyword code[Xsemantics][cached]. 
+using the keyword `cached`. 
 Note that by default
 caching is based on the Java hashing features, thus it makes sense
 only when used with actual object instances, not with references.
@@ -1138,7 +1138,7 @@ of the programmer to be aware of which judgments and auxiliary
 functions to cache, depending on the nature of the involved input
 parameters.
 
-You can specify also a boolean code[Xsemantics][condition] to enable
+You can specify also a boolean `condition` to enable
 caching only when such condition holds.  For judgments, it is also possible
 to specify whether generated methods (ref:GeneratedSystem[]) for judgments
 should be cached as well (otherwise caching is enabled only for the methods of
@@ -1146,7 +1146,7 @@ the single rules).
 
 This is an example using all these features.
 
-code[Xsemantics][
+```
 auxiliary {
 	eclasses(EObject o) : List<EClass> cached
 	auxnocacheentryPoints(EObject o) : Boolean cached { condition=(!(o instanceof EClass)) }
@@ -1164,8 +1164,8 @@ judgments {
 			condition = { (!environment.isEmpty() && !(o instanceof EClass)) }
 		}
 }
-]
+```
 
 Xsemantics also ships with a version of FJ (see ref:FJ[]) where caching is enabled.
-This is actually implemented as a separate example (e[fjcached]), which is an
+This is actually implemented as a separate example (_fjcached_), which is an
 extension of the original FJ example (This is also another example of system extension, ref:SystemExtension[]).

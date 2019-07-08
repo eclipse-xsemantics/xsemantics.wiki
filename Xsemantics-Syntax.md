@@ -4,15 +4,15 @@ of judgments, rules, etc.
 
 # Imports
 
-You can specify `import`s like in Java (you don't need the terminating `;`),
-possibly with a terminating `*` in order to import all the classes of that
-Java package (the use of wildcard imports is deprecated though).
+You can specify `import`s like in Java (you don't need the terminating `;`). Just like in Java,
+imports can end with a `*` in order to import all the classes of that
+Java package, although the use of these "wildcard imports" is deprecated.
 
 Since version 1.3.0 (i.e., after the move to Xbase 2.4) you can also specify
 _static imports_ (wildcard can be used for static imports); Since version 1.4.3
 imports can be specified before defining the `system`; this should
-be the preferred way (for backward compatibility, imports can also be specified
-after the system definition, but it is better not to mix the two forms). 
+be the preferred way. Note, for backward compatibility, imports can be specified
+after the system definition, but it is better not to mix the two forms. 
 
 For example:
 
@@ -45,7 +45,7 @@ inserts the corresponding import statement.
 
 The menu _"Organize Imports"_ is also available for Xsemantics files.
 
-section:Copyright[Copyright]
+## Copyright
 
 A copyright header string can be specified that will be added
 in the generated Java code as a header comment:
@@ -54,10 +54,10 @@ in the generated Java code as a header comment:
 copyright "(C) This is a test\ncopyright header."
 ```
 
-section:Fields[Fields]
+# Fields
 
 You can then specify _fields_ in an Xsemantics system, using basically the
-same syntax of Xbase variable declarations, here are some examples:
+same syntax of Xbase variable declarations. Here are some examples:
 
 ```
 var MyClass foo // non final field
@@ -73,7 +73,9 @@ val bar2 = new MyOtherUtilityClass()
 Fields can also be declared as `extension`
 (you may know such feature
 from Xtend, and it has exactly the same semantics), so that you can
-use all the methods of the corresponding type as _extension methods_; for example,
+use all the methods of the corresponding type as _extension methods_.
+
+For example,
 assuming this class
 
 ```
@@ -137,25 +139,23 @@ var MyClass foo
 NOTE: Until version 1.7.1, only `inject` fields could be specified; the more general
 syntax for field definition has been introduced in version 1.7.2.
 
-section:Judgments[Judgments]
+# Judgments
 
 Then, you have to declare the _judgments_ of your system;
 a judgment consists of
 
-ul[
-	item[a name, which has to be unique in the system;]
-	item[a _judgment symbol_ that can be chosen from some predefined symbols;]
-	item[the _parameters_ of the judgment; parameters of a judgments are separated by
-	a _relation symbol_ that can be chosen from some predefined symbols;]
-]
+* a name, which has to be unique in the system;
+* a _judgment symbol_ that can be chosen from some predefined symbols;
+* the _parameters_ of the judgment; parameters of a judgments are separated by
+ a _relation symbol_ that can be chosen from some predefined symbols;
+
 
 The parameters can be
 
-ul[
-item[input parameters, in that case they are declared as Java parameters;]
-item[output parameters, in that case you use the keyword `output` followed
-by the Java type of the output parameter.]
-]
+* input parameters, in that case they are declared as Java parameters;
+* output parameters, in that case you use the keyword `output` followed
+by the Java type of the output parameter.
+
 
 For instance, these are some examples of judgments, using the
 classes from EMF Ecore, and other Java classes

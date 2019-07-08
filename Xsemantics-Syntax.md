@@ -117,7 +117,7 @@ As a shortcut for injected fields, you can declare `inject` fields
 ```
 inject MyClass foo
 inject extension MyOtherUtilityClass bar
-]
+```
 
 Remember that these will correspond to fields in the generated Java class
 (ref:CodeGeneration[]),
@@ -127,7 +127,7 @@ In particular,
 
 ```
 inject MyClass foo
-]
+```
 
 can be seen as a shortcut for
 
@@ -186,21 +186,17 @@ Once you declared the judgments of your system, you can start declaring the rule
 
 Each rule consists of
 
-ul[
-item[a name, which has to be unique in the system;]
-item[a _rule conclusion_;]
-item[the _premises_ of the rule;]
-]
+* a name, which has to be unique in the system;
+* a _rule conclusion_;
+* the _premises_ of the rule;
 
 The rule conclusion consists of
 
-ul[
-item[the name of the _environment_ of a rule (any identifier, see
-also ref:CodeGeneration[the section about rule environment]);]
-item[a _judgment symbol_;]
-item[the _parameters_ of the rules, which are separated by
-a _relation symbol_ that can be chosen from some predefined symbols;]
-]
+* the name of the _environment_ of a rule (any identifier, see
+also ref:CodeGeneration[the section about rule environment]);
+* a _judgment symbol_;]
+* the _parameters_ of the rules, which are separated by
+a _relation symbol_ that can be chosen from some predefined symbols;
 
 The things that make a rule belong to a specific judgment are, as you can
 imagine, the judgment symbol, the relation symbols (which separate the parameters);
@@ -336,7 +332,7 @@ axiom MyFirstTypeRule  // a rule for the judgment 'type'
 
 .
 
-section:Premises[Premises]
+# Premises
 
 The premises of an Xsemantics rule are considered in logical
 and relation and are verified in the same order they are specified
